@@ -1,0 +1,334 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Başlıksız Belge</title>
+</head>
+
+<body>
+	<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBT Digital Media - Hizmet ve Fiyat Sunumu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .plan-card { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .plan-card:hover { transform: translateY(-5px); }
+        .active-plan { 
+            transform: scale(1.05); 
+            box-shadow: 0 0 50px -12px rgba(59, 130, 246, 0.5);
+            background: linear-gradient(to bottom, #3b82f6, transparent);
+        }
+        .addon-card { transition: all 0.3s ease; }
+        .addon-card:hover { border-color: #3b82f6; background: rgba(30, 41, 59, 0.8); }
+        .standalone-card { border: 1px solid rgba(147, 197, 253, 0.1); background: rgba(15, 23, 42, 0.6); }
+        .standalone-card:hover { border-color: #60a5fa; box-shadow: 0 10px 30px -15px rgba(59, 130, 246, 0.3); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <div class="inline-block bg-blue-600/20 border border-blue-500/30 text-blue-400 px-4 py-1 rounded-full text-sm font-bold mb-4 uppercase tracking-widest">
+                Dijital Güç & 11 Yıllık Sektör Tecrübesi
+            </div>
+            <h2 class="text-slate-400 font-bold tracking-widest uppercase mb-2">DBT Digital Media</h2>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent italic leading-tight">
+                Hizmet & Fiyat Listesi
+            </h1>
+            <p class="text-slate-400 max-w-2xl mx-auto text-lg">
+                Gayrimenkul dünyasında fark yaratan sinematik içerikler, teknik uzmanlık ve algoritma odaklı sosyal medya yönetimi.
+            </p>
+        </div>
+
+        <!-- Section: Monthly Packages -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3"><i data-lucide="calendar" class="text-blue-500"></i> Aylık İçerik Paketleri</h2>
+            <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <!-- Paket 1 -->
+                <div class="plan-card relative cursor-pointer rounded-3xl p-1 bg-slate-800/50" onclick="selectPlan(0)">
+                    <div class="h-full rounded-[22px] p-8 bg-slate-900 flex flex-col border border-slate-800/50">
+                        <div class="mb-6">
+                            <div class="mb-4 p-3 bg-slate-800 w-fit rounded-2xl">
+                                <i data-lucide="zap" class="w-8 h-8 text-blue-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">Dijital Başlangıç</h3>
+                            <p class="text-slate-500 text-sm">Varlık Gösterin</p>
+                        </div>
+                        <div class="mb-8 border-b border-slate-800 pb-4">
+                            <div class="flex items-baseline">
+                                <span class="text-3xl font-bold text-white">₺20.000</span>
+                                <span class="text-slate-500 ml-2">+ Kdv / Ay</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4 mb-10 flex-grow text-sm text-slate-400">
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span class="text-white font-semibold">1 Adet Portföy Çekimi (Drone+)</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span>2 Adet Bilgilendirici Video</span></div>
+                            <div class="flex gap-3"><i data-lucide="layers" class="w-5 h-5 text-slate-600 shrink-0"></i><span class="text-white font-semibold">4 Adet Algoritma Karuseli</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span>8 Adet Hikaye Paylaşımı</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span>Özel Gün Tasarım Desteği</span></div>
+                        </div>
+                        <button class="w-full py-4 rounded-xl font-bold bg-slate-800 text-slate-300 flex items-center justify-center gap-2">Paketi Seç <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+
+                <!-- Paket 2 -->
+                <div class="plan-card relative cursor-pointer rounded-3xl p-1 bg-slate-800/50" onclick="selectPlan(1)">
+                    <div class="h-full rounded-[22px] p-8 bg-slate-900 flex flex-col border border-slate-800/50">
+                        <div class="mb-6">
+                            <div class="mb-4 p-3 bg-slate-800 w-fit rounded-2xl">
+                                <i data-lucide="shield-check" class="w-8 h-8 text-emerald-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">Standart Gelişim</h3>
+                            <p class="text-slate-500 text-sm">Güven İnşa Edin</p>
+                        </div>
+                        <div class="mb-8 border-b border-slate-800 pb-4">
+                            <div class="flex items-baseline">
+                                <span class="text-3xl font-bold text-white">₺25.000</span>
+                                <span class="text-slate-500 ml-2">+ Kdv / Ay</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4 mb-10 flex-grow text-sm text-slate-400">
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span class="text-white font-semibold">2 Adet Portföy Çekimi (Drone+)</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span>3 Adet Bilgilendirici Video</span></div>
+                            <div class="flex gap-3"><i data-lucide="layers" class="w-5 h-5 text-slate-600 shrink-0"></i><span class="text-white font-semibold">6 Adet Etkileşim Karuseli</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span>12 Adet Hikaye Paylaşımı</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span>Özel Gün Tasarım Desteği</span></div>
+                        </div>
+                        <button class="w-full py-4 rounded-xl font-bold bg-slate-800 text-slate-300 flex items-center justify-center gap-2">Paketi Seç <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+
+                <!-- Paket 3 (Popüler) -->
+                <div id="popular-plan" class="plan-card active-plan relative cursor-pointer rounded-3xl p-1" onclick="selectPlan(2)">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold tracking-wide z-10 uppercase">En Çok Tercih Edilen</div>
+                    <div class="h-full rounded-[22px] p-8 bg-slate-900 flex flex-col border border-blue-500/20">
+                        <div class="mb-6">
+                            <div class="mb-4 p-3 bg-slate-800 w-fit rounded-2xl">
+                                <i data-lucide="award" class="w-8 h-8 text-amber-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">Pro Portföy</h3>
+                            <p class="text-slate-500 text-sm">Pazarın Hakimi Olun</p>
+                        </div>
+                        <div class="mb-8 border-b border-slate-800 pb-4">
+                            <div class="flex items-baseline">
+                                <span class="text-3xl font-bold text-white">₺35.000</span>
+                                <span class="text-slate-500 ml-2">+ Kdv / Ay</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4 mb-10 flex-grow text-sm text-slate-400">
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-blue-500 shrink-0"></i><span class="text-white font-semibold">4 Adet Sinematik Portföy Çekimi</span></div>
+                            <div class="flex gap-3"><i data-lucide="layers" class="w-5 h-5 text-blue-500 shrink-0"></i><span class="text-white font-semibold">8 Adet Stratejik Karusel</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-blue-500 shrink-0"></i><span>5 Adet Bilgilendirici Video</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-blue-500 shrink-0"></i><span>18 Adet Etkileşimli Hikaye</span></div>
+                            <div class="flex gap-3"><i data-lucide="palette" class="w-5 h-5 text-blue-500 shrink-0"></i><span>Logo & Afiş Tasarım Desteği</span></div>
+                        </div>
+                        <button class="w-full py-4 rounded-xl font-bold bg-blue-600 text-white flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20">Paketi Seç <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+
+                <!-- Paket 4 -->
+                <div class="plan-card relative cursor-pointer rounded-3xl p-1 bg-slate-800/50" onclick="selectPlan(3)">
+                    <div class="h-full rounded-[22px] p-8 bg-slate-900 flex flex-col border border-slate-800/50">
+                        <div class="mb-6">
+                            <div class="mb-4 p-3 bg-slate-800 w-fit rounded-2xl">
+                                <i data-lucide="crown" class="w-8 h-8 text-purple-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">Elite Kurumsal</h3>
+                            <p class="text-slate-500 text-sm">Zirvedeki Marka</p>
+                        </div>
+                        <div class="mb-8 border-b border-slate-800 pb-4">
+                            <div class="flex items-baseline">
+                                <span class="text-3xl font-bold text-white">₺50.000</span>
+                                <span class="text-slate-500 ml-2">+ Kdv / Ay</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4 mb-10 flex-grow text-sm text-slate-400">
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span class="text-white font-semibold">8 Premium Portföy Çekimi</span></div>
+                            <div class="flex gap-3"><i data-lucide="layers" class="w-5 h-5 text-slate-600 shrink-0"></i><span class="text-white font-semibold">10 Adet Karusel Serisi</span></div>
+                            <div class="flex gap-3"><i data-lucide="video" class="w-5 h-5 text-slate-600 shrink-0"></i><span>10 Adet Bilgilendirici Video</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span>Sponsorlu Reklam Yönetimi</span></div>
+                            <div class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-slate-600 shrink-0"></i><span>Tam Kurumsal Kimlik Desteği</span></div>
+                        </div>
+                        <button class="w-full py-4 rounded-xl font-bold bg-slate-800 text-slate-300 flex items-center justify-center gap-2">Paketi Seç <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Standalone Services (TEKİL HİZMETLER) -->
+        <div class="mb-20">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3"><i data-lucide="camera" class="text-blue-500"></i> Tekil Hizmetler & Bireysel Çekimler</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Drone Only -->
+                <div class="standalone-card p-8 rounded-3xl transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="navigation" class="w-24 h-24"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <div class="bg-blue-600/20 p-3 rounded-2xl w-fit mb-4 text-blue-400">
+                                <i data-lucide="navigation" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">Sadece Drone Çekimi</h4>
+                            <p class="text-blue-400/80 text-xs font-bold mt-1 uppercase tracking-wider">Arsa • Arazi • Mülk Dış Çekim</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-white">₺4.000</span>
+                            <p class="text-xs text-slate-500 uppercase">+ Kdv</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-400 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> 20km Mesafeye Kadar Ücretsiz Ulaşım</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> Yüksek Çözünürlüklü Düzenlenmiş Fotoğraflar</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> 1 Dakikalık Düzenlenmiş Video (Reels Uyumlu)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> <strong>Motion Tracking & AE Animasyonları</strong></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> İlana Hazır Vaziyette Sıralı Teslimat</li>
+                    </ul>
+                </div>
+
+                <!-- Drone + Interior -->
+                <div class="standalone-card p-8 rounded-3xl transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="home" class="w-24 h-24"></i>
+                    </div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <div class="bg-indigo-600/20 p-3 rounded-2xl w-fit mb-4 text-indigo-400">
+                                <i data-lucide="home" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">Drone + İç Mekan Çekimi</h4>
+                            <p class="text-indigo-400/80 text-xs font-bold mt-1 uppercase tracking-wider">Tam Kapsamlı Mülk Sunumu</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-white">₺6.000</span>
+                            <p class="text-xs text-slate-500 uppercase">+ Kdv</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-400 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i> Geniş Açı İç Mekan Fotoğraf Çekimi</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i> Sinematik Drone Çekimi (Çevre ve Dış Cephe)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i> 1 Dakikalık Full Prodüksiyon Video</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i> <strong>Gelişmiş Renk Düzenleme (Color Grade)</strong></li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500"></i> Grafik & Motion Tracking Destekli Sunum</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Section: Specialist Add-on Section -->
+        <div class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Uzmanlık & İlave Hizmetler</h2>
+                <p class="text-slate-500 italic">Berkan Temur Güvencesiyle İçeriklerinizi Bilgiyle Güçlendirin</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Add-on 1: 5.000 TL -->
+                <div class="addon-card bg-slate-900/40 border border-slate-800 p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <div class="bg-blue-600/20 p-3 rounded-2xl w-fit mb-4 text-blue-400">
+                                <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">Stratejik Değerleme Paketi</h4>
+                            <p class="text-blue-400/80 text-xs font-bold mt-1 uppercase">Maksimum: 5 Gayrimenkul</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-blue-400">+₺5.000</span>
+                            <p class="text-xs text-slate-500 uppercase">+ Kdv</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> 5 Adet Arsa/Arazi Profesyonel Değerleme</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> Basılı / Dijital Ekspertiz Raporu Sunumu</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500"></i> Aylık 1 Saat Stratejik Danışmanlık</li>
+                    </ul>
+                </div>
+
+                <!-- Add-on 2: 10.000 TL -->
+                <div class="addon-card bg-slate-900/40 border border-slate-800 p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <div class="bg-amber-600/20 p-3 rounded-2xl w-fit mb-4 text-amber-400">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">Elite Koçluk & Analiz</h4>
+                            <p class="text-amber-400/80 text-xs font-bold mt-1 uppercase">Maksimum: 10 Gayrimenkul</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-amber-400">+₺10.000</span>
+                            <p class="text-xs text-slate-500 uppercase">+ Kdv</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i> 10 Adet Üst Segment Gayrimenkul Analizi</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i> Haftalık 1 Seans Birebir Gayrimenkul Koçluğu</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i> Satış Kapama & İtiraz Karşılama Eğitimi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="max-w-4xl mx-auto text-center border-t border-slate-900 pt-12 pb-20">
+            <h4 class="text-xl font-extrabold text-blue-400 mb-1">Berkan Temur</h4>
+            <p class="text-slate-400 text-xs mb-8 tracking-widest uppercase font-semibold">İktisatçı • Gayrimenkul Danışmanı • Drone Pilotu • Dijital Medya</p>
+            
+            <h3 class="text-2xl font-bold mb-10 italic text-slate-300">"İçerik Güzelliği, Uzman Bilgisiyle Buluşuyor."</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm font-medium">
+                <div class="bg-blue-600/10 border border-blue-500/20 px-6 py-4 rounded-2xl text-blue-400 flex flex-col items-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5"></i> 0532 069 64 41
+                </div>
+                <div class="bg-slate-800/50 border border-slate-700 px-6 py-4 rounded-2xl text-slate-300 flex flex-col items-center gap-2">
+                    <i data-lucide="mail" class="w-5 h-5"></i> berkantemur@yandex.com
+                </div>
+                <div class="bg-slate-800 px-6 py-4 rounded-2xl text-slate-300 flex flex-col items-center gap-2">
+                    <i data-lucide="instagram" class="w-5 h-5"></i> @dbtdigitalmedia
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Simple plan selection logic
+        function selectPlan(index) {
+            const cards = document.querySelectorAll('.plan-card');
+            cards.forEach((card, i) => {
+                const btn = card.querySelector('button');
+                
+                if (i === index) {
+                    card.classList.add('active-plan');
+                    card.classList.remove('bg-slate-800/50');
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+                    btn.innerHTML = 'Seçili Paket <i data-lucide="check" class="w-4 h-4"></i>';
+                } else {
+                    card.classList.remove('active-plan');
+                    card.classList.add('bg-slate-800/50');
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-slate-800', 'text-slate-300');
+                    btn.innerHTML = 'Paketi Seç <i data-lucide="chevron-right" class="w-4 h-4"></i>';
+                }
+            });
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
